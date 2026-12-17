@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src {{source}}; script-src 'nonce-{{nonce}}'; worker-src blob:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{css}}">
+  <title>Image Find</title>
+</head>
+<body>
+  <main id="canvas" tabindex="0" aria-label="图片预览。滚轮缩放，拖动平移，双击切换原始尺寸">
+    <div id="stage" hidden>
+      <img id="image" draggable="false" alt="图片预览">
+      <svg id="marks" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div id="loading" role="status">正在加载图片…</div>
+  </main>
+  <section id="find" role="search" aria-label="查找图片中的文字" hidden>
+    <div id="field">
+      <textarea id="query" rows="1" spellcheck="false" autocorrect="off" autocapitalize="off"
+        aria-label="查找" placeholder="查找" wrap="off"></textarea>
+      <div class="options">
+        <button id="case" aria-pressed="false" title="区分大小写 (Alt+C)" aria-label="区分大小写">Aa</button>
+        <button id="whole" aria-pressed="false" title="全词匹配 (Alt+W)" aria-label="全词匹配">ab</button>
+        <button id="regex" aria-pressed="false" title="使用正则表达式 (Alt+R)" aria-label="使用正则表达式">.*</button>
+      </div>
+    </div>
+    <output id="count" aria-live="polite"></output>
+    <div class="actions">
+      <button id="prev" title="上一个匹配项 (Shift+Enter)" aria-label="上一个匹配项" disabled>
+        <svg viewBox="0 0 16 16"><path d="M8 14V2M2.5 7.5 8 2l5.5 5.5"/></svg>
+      </button>
+      <button id="next" title="下一个匹配项 (Enter)" aria-label="下一个匹配项" disabled>
+        <svg viewBox="0 0 16 16"><path d="M8 2v12M2.5 8.5 8 14l5.5-5.5"/></svg>
+      </button>
+      <button id="close" title="关闭 (Esc)" aria-label="关闭查找">
+        <svg viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></svg>
+      </button>
+    </div>
+    <div id="notice" hidden><span id="detail" role="status"></span><button id="retry" hidden>重试</button></div>
+  </section>
+  <nav id="tools" aria-label="预览工具" hidden>
+    <span id="size"></span><i></i>
+    <button id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 16 16"><path d="M2 8h12"/></svg></button>
+    <button id="zoom" aria-label="原始尺寸" title="原始尺寸">100%</button>
+    <button id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 16 16"><path d="M2 8h12M8 2v12"/></svg></button>
+    <button id="fit" aria-label="适应窗口" title="适应窗口">
+      <svg viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/><rect x="5" y="5.5" width="6" height="5" rx=".5"/></svg>
+    </button>
+    <i></i><button id="open" title="查找图片中的文字 (Ctrl+F)" aria-label="查找图片中的文字">
+      <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10 10 4 4"/></svg>
+    </button>
+  </nav>
+  <script nonce="{{nonce}}" src="{{script}}"></script>
+</body>
+</html>

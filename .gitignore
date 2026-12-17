@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.vsix
+/*.zip
+.test-*/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local OCR inputs, reports and screenshots. Public samples live in tests/fixtures/.
+/test.png
+/regex-audit/
+/image-find-*-result.png

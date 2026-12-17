@@ -1,0 +1,109 @@
+{
+  "name": "image-find",
+  "displayName": "Image Find · 图片文字查找",
+  "description": "Search Chinese and English text in images with Ctrl+F, offline OCR, highlights and match navigation.",
+  "publisher": "image-find-local",
+  "version": "0.1.1",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zxxswag/vscode-image-find.git"
+  },
+  "homepage": "https://github.com/zxxswag/vscode-image-find#readme",
+  "bugs": {
+    "url": "https://github.com/zxxswag/vscode-image-find/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "image",
+    "find",
+    "ocr",
+    "search",
+    "图片搜索"
+  ],
+  "main": "./dist/extension.cjs",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "imageFind.preview",
+        "displayName": "Image Find · 图片文字查找",
+        "selector": [
+          {
+            "filenamePattern": "*.{png,jpg,jpeg,bmp,webp}"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "imageFind.find",
+        "title": "Image Find: 查找图片中的文字",
+        "icon": "$(search)",
+        "enablement": "activeCustomEditorId == imageFind.preview"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "imageFind.find",
+          "when": "activeCustomEditorId == imageFind.preview",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "imageFind.find",
+          "when": "activeCustomEditorId == imageFind.preview"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "imageFind.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "activeCustomEditorId == imageFind.preview && editorAreaFocus && !quickInputVisible && !inQuickOpen"
+      }
+    ]
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "npm run check && npm run build && esbuild tests/core.test.ts --platform=node --bundle --outfile=.test-build/core.test.cjs && node --test .test-build/core.test.cjs",
+    "test:editor": "node tests/editor.mjs",
+    "package": "npm run check && npm run build && vsce package --no-dependencies --githubBranch main --skip-license"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@types/node": "^22.15.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.54.0",
+    "tesseract.js": "7.0.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.13"
+    }
+  }
+}
